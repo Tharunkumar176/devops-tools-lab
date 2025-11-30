@@ -1,36 +1,50 @@
-# DevOps Tools Lab — Simple Flask app in Docker
+# DevOps Tools Lab — Simple HTML Web App in Docker
 
-This repository contains a tiny Flask web app and a Dockerfile so you can build and run it in a container.
+This repository contains a simple HTML web app and a Dockerfile to run it in a container using nginx.
 
-Files added:
+## Files
 
-- `app.py` — simple Flask app that serves a static HTML page on `/`.
-- `requirements.txt` — Python dependencies.
-- `Dockerfile` — builds a container image.
-- `.dockerignore`, `.gitignore` — ignores.
+- `index.html` — Simple HTML page with styling
+- `Dockerfile` — Builds a container image using nginx:alpine
+- `.dockerignore`, `.gitignore` — Ignore files
 
-Build and run (macOS / Linux):
+## Build and Run
 
+Build the Docker image:
 ```bash
-# from workspace root (where Dockerfile is)
+cd "/Users/tharun/Desktop/devops tools lab"
 docker build -t devops-tools-lab:latest .
-docker run -d -p 5000:5000 --name devops-tools-lab_container devops-tools-lab:latest
-
-# visit http://localhost:5000
 ```
 
-Push to GitHub (replace remote URL if needed):
+Run the container:
+```bash
+docker run -d --name devops-tools-lab_container -p 8080:80 devops-tools-lab:latest
+```
+
+Visit http://localhost:8080 in your browser.
+
+Stop and remove the container:
+```bash
+docker stop devops-tools-lab_container
+docker rm devops-tools-lab_container
+```
+
+## List and Remove Unused Images
+
+List all Docker images:
+```bash
+docker images
+```
+
+Remove unused images:
+```bash
+docker image prune -a -f
+```
+
+## Push to GitHub
 
 ```bash
 git add .
-git commit -m "Add Flask app and Dockerfile"
-git remote add origin git@github.com:Tharunkumar176/devops-tools-lab.git
-git push -u origin main
-```
-
-List Docker images and remove unused:
-
-```bash
-docker images
-docker image prune -a -f
+git commit -m "Add HTML web app and Dockerfile"
+git push origin main
 ```

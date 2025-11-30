@@ -1,16 +1,10 @@
-FROM python:3.11-slim
+FROM nginx:alpine
 
-WORKDIR /app
+# Copy the HTML file to nginx default directory
+COPY index.html /usr/share/nginx/html/index.html
 
-# Install dependencies
-COPY requirements.txt .
-RUN pip install --no-cache-dir -r requirements.txt
+# Expose port 80
+EXPOSE 80
 
-# Copy app sources
-COPY . .
-
-# Expose the Flask port
-EXPOSE 5000
-
-# Run the app
-CMD ["python", "app.py"]
+# nginx starts automatically via the base image CMD
+CMD ["nginx", "-g", "daemon off;"]
